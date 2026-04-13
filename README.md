@@ -56,11 +56,6 @@ kubectl get clusterstagedupdateruns
 
 ---
 
-# 2) Docs files
-
-## `docs/architecture-flux-fleet.md`
-
-```markdown
 # Architecture: KubeFleet + Flux (pinned manifests)
 
 ## Responsibilities

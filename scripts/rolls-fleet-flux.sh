@@ -3,6 +3,9 @@ set -euo pipefail
 
 HUB_CONTEXT="${HUB_CONTEXT:-hub}"
 
+echo "Applying Flux CRDs to hub..."
+kubectl apply -f ./addons/flux/base/gotk-components.yaml
+
 echo "Applying Flux base to hub (staging manifests on hub)..."
 kubectl --context "$HUB_CONTEXT" apply -k ./addons/flux/base
 
