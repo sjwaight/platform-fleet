@@ -71,4 +71,4 @@ the namespace and all namespaced objects within it to member clusters, which let
 
 We set CRP `strategy.type: External` so updates do not immediately roll out. A
 ClusterStagedUpdateRun triggers progressive staging/approval. This follows the core
-KubeFleet tutorial pattern for staged promotions. 【4-3f9cdd】【1-f92fa7】
+KubeFleet tutorial pattern for staged promotions.
