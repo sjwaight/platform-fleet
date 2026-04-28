@@ -1,0 +1,84 @@
+apiVersion: placement.kubernetes-fleet.io/v1
+kind: ClusterResourcePlacement
+metadata:
+  name: flux-system-cluster-components
+spec:
+  resourceSelectors:
+    - group: "rbac.authorization.k8s.io"
+      kind: ClusterRole
+      version: v1
+      name: crd-controller-flux-system
+    - group: "rbac.authorization.k8s.io"
+      kind: ClusterRole
+      version: v1
+      name: flux-edit-flux-system
+    - group: "rbac.authorization.k8s.io"
+      kind: ClusterRole
+      version: v1
+      name: flux-view-flux-system
+    - group: "rbac.authorization.k8s.io"
+      kind: ClusterRoleBinding
+      version: v1
+      name: crd-controller-flux-system
+    - group: "rbac.authorization.k8s.io"
+      kind: ClusterRoleBinding
+      version: v1
+      name: cluster-reconciler-flux-system
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: buckets.source.toolkit.fluxcd.io
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: externalartifacts.source.toolkit.fluxcd.io
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: gitrepositories.source.toolkit.fluxcd.io
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: helmcharts.source.toolkit.fluxcd.io
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: helmrepositories.source.toolkit.fluxcd.io
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: ocirepositories.source.toolkit.fluxcd.io
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: kustomizations.kustomize.toolkit.fluxcd.io
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: helmreleases.helm.toolkit.fluxcd.io
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: alerts.notification.toolkit.fluxcd.io
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: providers.notification.toolkit.fluxcd.io
+    - group: "apiextensions.k8s.io"
+      kind: CustomResourceDefinition
+      version: v1
+      name: receivers.notification.toolkit.fluxcd.io
+  policy:
+    placementType: PickAll
+    affinity:
+      clusterAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          clusterSelectorTerms:
+            - labelSelector:
+                matchExpressions:
+                  - key: environment
+                    operator: In
+                    values: ["staging", "canary", "production"]
+  strategy:
+    type: External
+  revisionHistoryLimit: 10

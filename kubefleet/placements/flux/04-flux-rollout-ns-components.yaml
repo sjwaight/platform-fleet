@@ -1,8 +1,8 @@
 apiVersion: placement.kubernetes-fleet.io/v1beta1
 kind: ClusterStagedUpdateRun
 metadata:
-  name: flux-install-run
+  name: flux-rollout-ns-components
 spec:
-  placementName: flux-system
+  placementName: flux-system-namespace-components
   # If using snapshots, set resourceSnapshotIndex. For simplicity, omit until needed.
-  stagedRolloutStrategyName: flux-rollout
+  stagedRolloutStrategyName: flux-components-rollout-strategy

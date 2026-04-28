@@ -1,0 +1,47 @@
+# Currently not used. Targets a resource that is deployed using CRP, not RP.
+apiVersion: placement.kubernetes-fleet.io/v1
+kind: ResourceOverride
+metadata:
+  name: flux-platform-path-by-env
+  namespace: flux-system
+spec:
+  placement:
+    name: flux-system
+
+  resourceSelectors:
+    - group: kustomize.toolkit.fluxcd.io
+      kind: Kustomization
+      name: platform-baseline
+      version: v1
+
+  policy:
+    overrideRules:
+      - clusterSelector:
+          clusterSelectorTerms:
+            - labelSelector:
+                matchLabels:
+                  environment: staging
+        jsonPatchOverrides:
+          - op: replace
+            path: /spec/path
+            value: ./baseline/staging
+
+      - clusterSelector:
+          clusterSelectorTerms:
+            - labelSelector:
+                matchLabels:
+                  environment: canary
+        jsonPatchOverrides:
+          - op: replace
+            path: /spec/path
+            value: ./baseline/canary
+
+      - clusterSelector:
+          clusterSelectorTerms:
+            - labelSelector:
+                matchLabels:
+                  environment: production
+        jsonPatchOverrides:
+          - op: replace
+            path: /spec/path
+            value: ./baseline/production

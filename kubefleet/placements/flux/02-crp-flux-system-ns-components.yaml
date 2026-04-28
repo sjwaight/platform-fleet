@@ -1,7 +1,7 @@
 apiVersion: placement.kubernetes-fleet.io/v1
 kind: ClusterResourcePlacement
 metadata:
-  name: flux-system
+  name: flux-system-namespace-components
 spec:
   resourceSelectors:
     - group: ""
